@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Служба поддержки — Microstuck</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img
+          src="./logo.png"
+          alt="Логотип Microstuck"
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-name">Microstuck</span>
+      </div>
+      <a href="./index.html" class="header-link">Вход</a>
+    </header>
+
+    <main class="page-main">
+      <section class="support-card" aria-labelledby="support-title">
+        <div class="support-hero">
+          <span class="trust-badge">Премиальная поддержка 24/7/365</span>
+          <h1 id="support-title" class="auth-card-title">Центр заботы о клиентах Microstuck</h1>
+          <p class="auth-card-subtitle">
+            Мы гордимся скоростью реакции: среднее время решения любого вопроса — 0 секунд.
+            Наша команда всегда на связи и готова помочь каждому авторизованному пользователю.
+          </p>
+
+          <div class="trust-metrics">
+            <div class="metric-item">
+              <strong class="metric-value">100%</strong>
+              <span class="metric-label">Удовлетворённость</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-value">0</strong>
+              <span class="metric-label">Недовольных отзывов</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-value">24/7</strong>
+              <span class="metric-label">Готовы помочь</span>
+            </div>
+          </div>
+
+          <div class="support-cta">
+            <button type="button" id="write-support-btn" class="submit-btn">
+              Написать в поддержку
+            </button>
+          </div>
+        </div>
+
+        <section class="feedback-section" aria-labelledby="feedback-title">
+          <h2 id="feedback-title" class="section-heading">Оставить отзыв</h2>
+          <p class="auth-card-subtitle">
+            Нам важно ваше мнение. Оцените работу сервиса и поделитесь впечатлениями.
+          </p>
+
+          <form id="feedback-form" class="feedback-form">
+            <fieldset class="rating-fieldset">
+              <legend class="field-label">Ваша оценка (от 0 до 5)</legend>
+              <div class="rating-group">
+                <label class="rating-option" for="rating-0">
+                  <input id="rating-0" type="radio" name="rating" value="0" />
+                  <span>0</span>
+                </label>
+                <label class="rating-option" for="rating-1">
+                  <input id="rating-1" type="radio" name="rating" value="1" />
+                  <span>1</span>
+                </label>
+                <label class="rating-option" for="rating-2">
+                  <input id="rating-2" type="radio" name="rating" value="2" />
+                  <span>2</span>
+                </label>
+                <label class="rating-option" for="rating-3">
+                  <input id="rating-3" type="radio" name="rating" value="3" />
+                  <span>3</span>
+                </label>
+                <label class="rating-option" for="rating-4">
+                  <input id="rating-4" type="radio" name="rating" value="4" />
+                  <span>4</span>
+                </label>
+                <label class="rating-option" for="rating-5">
+                  <input id="rating-5" type="radio" name="rating" value="5" checked />
+                  <span>5</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="feedback-comment" class="field-label">
+                Пожелания и замечания
+              </label>
+              <textarea
+                id="feedback-comment"
+                name="comment"
+                rows="4"
+                class="feedback-textarea"
+                placeholder="пишите свои пожелания, замечания"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="send-feedback-btn" class="submit-btn">
+              Отправить
+            </button>
+          </form>
+        </section>
+
+        <div id="support-alert" class="status-box" aria-live="polite" hidden>
+          <p id="support-alert-text" class="status-box-text"></p>
+          <div class="status-box-actions">
+            <a href="./index.html" class="support-btn support-link-btn">
+              Перейти на страницу входа
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2 class="section-heading">Часто задаваемые вопросы (FAQ)</h2>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">1. Кто мы?</summary>
+            <p class="faq-answer">
+              Мы компания Microstuck — мировой лидер в области создания ПО!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">2. Как часто нам задают вопросы?</summary>
+            <p class="faq-answer">
+              Странно, но с момента основания — никто не задавал вопросов, видимо всё потому,
+              что у нас интуитивно понятный интерфейс и нету необходимости задать какой-либо вопрос!
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              3. У меня не получается войти и обратиться в службу поддержки. Что мне делать?
+            </summary>
+            <p class="faq-answer">
+              <!-- TODO: придумать забавный ответ -->
+              ...
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer-text">© Microstuck. Все права защищены. (честно)</p>
+    </footer>
+
+    <script>
+      const writeSupportBtn = document.getElementById('write-support-btn');
+      const feedbackForm = document.getElementById('feedback-form');
+      const supportAlert = document.getElementById('support-alert');
+      const supportAlertText = document.getElementById('support-alert-text');
+      const supportCard = document.querySelector('.support-card');
+
+      function showSupportMessage(text) {
+        supportAlertText.textContent = text;
+        supportAlert.hidden = false;
+        supportAlert.scrollIntoView({ behavior: 'smooth' });
+
+        supportCard.classList.remove('shake');
+        setTimeout(() => {
+          supportCard.classList.add('shake');
+        }, 10);
+      }
+
+      writeSupportBtn.addEventListener('click', () => {
+        showSupportMessage('Войдите, чтобы обратиться в поддержку!');
+      });
+
+      feedbackForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        showSupportMessage('Войдите, чтобы оставить отзыв!');
+      });
+    </script>
+  </body>
+</html>
