@@ -107,7 +107,7 @@ form.addEventListener('submit', (event) => {
 
   if (login.trim().toLowerCase() === DEMO_LOGIN && password === DEMO_PASSWORD) {
     showMessage('Невероятно! Вы первый пользователь, которому удалось войти в Microstuck.', true);
-    // TO-DO: Добавить ссылку на страницу с призом
+    window.location.href = './easter-egg.html';
   } else {
     shakeCard();
     showMessage('Ошибка авторизации! Не удаётся войти? Обратитесь в поддержку!', false);
