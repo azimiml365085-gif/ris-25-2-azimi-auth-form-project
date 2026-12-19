@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Секретная страница — Microstuck</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img
+          src="./logo.png"
+          alt="Логотип Microstuck"
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-name">Microstuck</span>
+      </div>
+      <a href="./index.html" class="header-link">Ко входу</a>
+    </header>
+
+    <main class="page-main">
+      <section class="egg-card" aria-labelledby="egg-title">
+        <h1 id="egg-title" class="auth-card-title">Секретная комната</h1>
+        <p class="egg-hint" id="egg-hint">Нажми на пасхальное яйцо, чтобы разбить его!</p>
+
+        <div class="egg-stage" id="egg-stage">
+          <button
+            type="button"
+            class="egg-btn"
+            id="egg-btn"
+            aria-label="Разбить пасхальное яйцо"
+          >
+            <span class="egg-half egg-top" aria-hidden="true"></span>
+            <span class="egg-half egg-bottom" aria-hidden="true"></span>
+          </button>
+
+          <article class="note" aria-live="polite">
+            <h2 class="note-title">Поздравляем! 🎉</h2>
+            <p class="note-text">
+              Ты официально стал единственным человеком, который смог войти в Microstuck.
+              В качестве награды служба поддержки дарит тебе право...
+              по-прежнему в неё не писать!
+
+              P.S: Если вы Семён: простите пожалуйста, за использование ИИ, я постарался 
+              минимизировать его использование, но всё таки допустил. Например данное яйцо 
+              было сделано полностью ИИ, как и большинство работ с with-infrastructure...
+              P.S.2: Но я честно посмотрел всё и разобрался в итоге и теперь уверенно могу и сам
+              (очень на это надеюсь).
+            </p>
+          </article>
+        </div>
+
+        <div class="egg-actions">
+          <button type="button" id="reset-egg-btn" class="secondary-btn" hidden>
+            Собрать яйцо обратно
+          </button>
+          <a href="./index.html" class="support-btn support-link-btn">
+            Вернуться ко входу
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer-text">© Microstuck. Все права защищены. (честно)</p>
+    </footer>
+
+    <script type="module" src="/src/easter-egg.ts"></script>
+  </body>
+</html>
