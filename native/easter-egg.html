@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Секретная страница — Microstuck</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .egg-card {
+        width: 100%;
+        max-width: 520px;
+        background-color: #ffffff;
+        border: 1px solid #edebe9;
+        border-radius: 6px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .egg-stage {
+        position: relative;
+        height: 290px;
+        margin: 20px auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Контейнер яйца */
+      .egg-btn {
+        position: relative;
+        width: 190px;
+        height: 240px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+        animation: eggWobble 2.6s ease-in-out infinite;
+      }
+
+      .egg-btn:focus-visible {
+        outline: 2px solid #0067b8;
+        outline-offset: 6px;
+        border-radius: 50%;
+      }
+
+      /* Половинки яйца */
+      .egg-half {
+        position: absolute;
+        left: 0;
+        width: 190px;
+        height: 240px;
+        border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+        background:
+          repeating-linear-gradient(
+            -25deg,
+            #0067b8 0 18px,
+            #3b9ae1 18px 30px,
+            #ffb900 30px 42px
+          );
+        box-shadow: inset -12px -12px 24px rgba(0, 0, 0, 0.16);
+        transition: transform 0.65s ease, opacity 0.65s ease;
+      }
+
+      /* Зигзагообразный разлом */
+      .egg-top {
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% 52%,
+          84% 46%,
+          68% 55%,
+          50% 45%,
+          32% 56%,
+          16% 47%,
+          0 54%
+        );
+      }
+
+      .egg-bottom {
+        clip-path: polygon(
+          0 54%,
+          16% 47%,
+          32% 56%,
+          50% 45%,
+          68% 55%,
+          84% 46%,
+          100% 52%,
+          100% 100%,
+          0 100%
+        );
+      }
+
+      /* Когда яйцо разбито */
+      .egg-stage.cracked .egg-btn {
+        animation: none;
+        pointer-events: none;
+      }
+
+      .egg-stage.cracked .egg-top {
+        transform: translate(-38px, -110px) rotate(-28deg);
+        opacity: 0;
+      }
+
+      .egg-stage.cracked .egg-bottom {
+        transform: translate(34px, 95px) rotate(22deg);
+        opacity: 0;
+      }
+
+      /* Записка внутри */
+      .note {
+        position: absolute;
+        width: 100%;
+        max-width: 380px;
+        padding: 20px 18px;
+        border: 2px dashed #0067b8;
+        border-radius: 6px;
+        background-color: #fffdf5;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        transform: scale(0.5) translateY(30px);
+        transition: transform 0.6s ease 0.15s, opacity 0.5s ease 0.15s;
+        z-index: 1;
+      }
+
+      .egg-stage.cracked .note {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        z-index: 3;
+      }
+
+      .note-title {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: #0067b8;
+      }
+
+      .note-text {
+        margin: 0;
+        font-size: 14px;
+        color: #323130;
+        line-height: 1.5;
+      }
+
+      .egg-actions {
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .egg-hint {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: #605e5c;
+      }
+
+      @keyframes eggWobble {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        20% {
+          transform: rotate(-4deg);
+        }
+        40% {
+          transform: rotate(4deg);
+        }
+        60% {
+          transform: rotate(-2deg);
+        }
+        80% {
+          transform: rotate(2deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img
+          src="./logo.png"
+          alt="Логотип Microstuck"
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <span class="brand-name">Microstuck</span>
+      </div>
+      <a href="./index.html" class="header-link">Ко входу</a>
+    </header>
+
+    <main class="page-main">
+      <section class="egg-card" aria-labelledby="egg-title">
+        <h1 id="egg-title" class="auth-card-title">Секретная комната</h1>
+        <p class="egg-hint" id="egg-hint">Нажми на пасхальное яйцо, чтобы разбить его!</p>
+
+        <div class="egg-stage" id="egg-stage">
+          <button
+            type="button"
+            class="egg-btn"
+            id="egg-btn"
+            aria-label="Разбить пасхальное яйцо"
+          >
+            <span class="egg-half egg-top" aria-hidden="true"></span>
+            <span class="egg-half egg-bottom" aria-hidden="true"></span>
+          </button>
+
+          <article class="note" aria-live="polite">
+            <h2 class="note-title">Поздравляем! 🎉</h2>
+            <p class="note-text">
+              Ты официально стал единственным человеком, который смог войти в Microstuck.
+              В качестве награды служба поддержки дарит тебе право...
+              по-прежнему в неё не писать!
+            </p>
+          </article>
+        </div>
+
+        <div class="egg-actions">
+          <button type="button" id="reset-egg-btn" class="secondary-btn" hidden>
+            Собрать яйцо обратно
+          </button>
+          <a href="./index.html" class="support-btn support-link-btn">
+            Вернуться ко входу
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer-text">© Microstuck. Все права защищены. (честно)</p>
+    </footer>
+
+    <script>
+      const eggStage = document.getElementById('egg-stage');
+      const eggBtn = document.getElementById('egg-btn');
+      const eggHint = document.getElementById('egg-hint');
+      const resetEggBtn = document.getElementById('reset-egg-btn');
+
+      eggBtn.addEventListener('click', () => {
+        eggStage.classList.add('cracked');
+        eggHint.textContent = 'Бам! Пасхалка открыта.';
+        resetEggBtn.hidden = false;
+      });
+
+      resetEggBtn.addEventListener('click', () => {
+        eggStage.classList.remove('cracked');
+        eggHint.textContent = 'Нажми на пасхальное яйцо, чтобы разбить его!';
+        resetEggBtn.hidden = true;
+      });
+    </script>
+  </body>
+</html>
